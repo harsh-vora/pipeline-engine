@@ -1,0 +1,15 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pipeline-engine"
+version = "0.1.0"
+description = "Production-grade async pipeline for reliable, decision-ready systems"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Open Source Contributors" }]
+
+[tool.hatch.build.targets.wheel]
+packages = ["core"]

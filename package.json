@@ -1,0 +1,14 @@
+{
+  "name": "pipeline-engine",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "infra:up": "docker compose -f infra/local/docker-compose.yml up -d",
+    "infra:down": "docker compose -f infra/local/docker-compose.yml down",
+    "dev:api": "python3 -m uvicorn app.main:app --app-dir services/api --host 0.0.0.0 --port 8000",
+    "dev:ml": "python3 -m uvicorn app.main:app --app-dir services/ml --host 0.0.0.0 --port 8001",
+    "dev:worker": "python3 -m app.worker",
+    "test": "python3 -B -m unittest discover -s tests -v",
+    "schemas:generate:ts": "python3 packages/schemas/generate_typescript.py"
+  }
+}
